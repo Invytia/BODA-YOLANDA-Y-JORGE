@@ -13,8 +13,8 @@
 <style>
 :root{--k:#000;--w:#fff;--g:#8a8a8a;--l:#d9d9d9;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--w);color:var(--k);font-family:var(--serif);font-size:1.35rem;line-height:1.7;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{max-width:100%;overflow-x:hidden;position:relative;background:var(--w);color:var(--k);font-family:var(--serif);font-size:1.35rem;line-height:1.7;overflow-x:hidden}
 body.locked{overflow:hidden}
 img{display:block;max-width:100%}
 h1,h2,h3{font-weight:300;line-height:1.1}
@@ -37,6 +37,7 @@ section{padding:110px 0}
 .rv.in{opacity:1;transform:none;filter:none}
 .rv.zoom{transform:scale(1.08)}
 .rv.left{transform:translateX(-40px)}.rv.right{transform:translateX(40px)}
+.ph.rv.zoom{transform:none}
 .rule.rv{transform:scaleY(0);filter:none}.rule.rv.in{transform:scaleY(1);opacity:.5}
 .ph{overflow:hidden;position:relative}
 .ph img{width:100%;height:auto;transform:scale(1.18);transition:transform 2.2s var(--ease)}
@@ -57,7 +58,7 @@ section{padding:110px 0}
 #intro.out{opacity:0;visibility:hidden}
 
 /* Hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;color:var(--w);text-align:center;overflow:hidden;background:#000}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;color:var(--w);text-align:center;overflow:hidden;background:#000}
 .hero-bg{position:absolute;inset:-6%;background:url(assets/1.jpg) center/cover;animation:kb 24s ease-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55) 50%,rgba(0,0,0,.8))}
@@ -135,8 +136,10 @@ footer p{font:400 .6rem var(--sans);letter-spacing:.5em;text-transform:uppercase
 #lb.on{opacity:1;visibility:visible}
 #lb img{max-width:94%;max-height:90vh}
 #lb button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
-main{visibility:hidden}main.on{visibility:visible}
+main{visibility:hidden;overflow-x:clip;max-width:100%}main.on{visibility:visible}
+section,.hero,footer{overflow-x:clip}
 @media(max-width:560px){section{padding:80px 0}.gal{columns:1}}
+@media(max-width:700px){.rv,.rv.left,.rv.right{transform:translateY(24px);filter:none}.rv.in{transform:none}.ch{filter:none}.hero-bg{animation:none;inset:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv,.ch{opacity:1;transform:none;filter:none}.ph::after{display:none}.ph img{transform:none}}
 </style>
 </head>
@@ -389,8 +392,6 @@ function startHero(){
   document.querySelectorAll('[data-hero]').forEach(e=>setTimeout(()=>e.classList.add('in'),50));
 }
 
-/* Parallax suave del hero */
-addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2)$('hbg').style.translate=`0 ${y*.25}px`},{passive:true});
 
 /* Revelados al hacer scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
