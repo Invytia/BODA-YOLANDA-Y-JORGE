@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boda de Yolanda y Jorge Arturo</title>
+<meta property="og:title" content="Yolanda & Jorge Arturo · 23 de enero de 2027">
+<meta property="og:image" content="assets/1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--k:#000;--w:#fff;--g:#8a8a8a;--l:#d9d9d9;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--w);color:var(--k);font-family:var(--serif);font-size:1.35rem;line-height:1.7;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:300;line-height:1.1}
+h2{font-size:clamp(2.2rem,6vw,3.2rem);letter-spacing:.02em}
+.sans{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px;text-align:center}
+section{padding:110px 0}
+.dark{background:var(--k);color:var(--w)}
+.dark .sans{color:var(--l)}
+.rule{width:1px;height:70px;background:currentColor;margin:36px auto;transform-origin:top;opacity:.5}
+.btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:15px 30px;border:1px solid var(--k);background:var(--k);color:var(--w);font:400 .72rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.35s var(--ease)}
+.btn:hover{background:var(--w);color:var(--k)}
+.dark .btn{background:var(--w);color:var(--k);border-color:var(--w)}
+.dark .btn:hover{background:transparent;color:var(--w)}
+.btn.ghost{background:transparent;color:var(--k)}.btn.ghost:hover{background:var(--k);color:var(--w)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+/* Animaciones de entrada */
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv.zoom{transform:scale(1.08)}
+.rv.left{transform:translateX(-40px)}.rv.right{transform:translateX(40px)}
+.rule.rv{transform:scaleY(0);filter:none}.rule.rv.in{transform:scaleY(1);opacity:.5}
+.ph{overflow:hidden;position:relative}
+.ph img{width:100%;height:auto;transform:scale(1.18);transition:transform 2.2s var(--ease)}
+.ph.in img{transform:scale(1)}
+.ph::after{content:"";position:absolute;inset:0;background:var(--w);transform-origin:top;transition:transform 1.2s var(--ease)}
+.dark .ph::after{background:var(--k)}
+.ph.in::after{transform:scaleY(0)}
+.ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(8px);animation:ch 1.3s var(--ease) forwards;animation-delay:calc(var(--i)*.07s + var(--s,0s))}
+@keyframes ch{to{opacity:1;transform:none;filter:none}}
+
+/* Entrada con video */
+#intro{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1.2s ease,visibility 1.2s}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
+#enter{position:relative;z-index:2;margin-bottom:9vh;opacity:0;transform:translateY(20px);transition:1s var(--ease);background:transparent;color:#fff;border-color:#fff}
+#enter.show{opacity:1;transform:none}
+#enter:hover{background:#fff;color:#000}
+#intro.out{opacity:0;visibility:hidden}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;color:var(--w);text-align:center;overflow:hidden;background:#000}
+.hero-bg{position:absolute;inset:-6%;background:url(assets/1.jpg) center/cover;animation:kb 24s ease-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55) 50%,rgba(0,0,0,.8))}
+.hero-in{position:relative;z-index:2;padding:24px}
+.hero .sans{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.names{font-size:clamp(3.4rem,15vw,8rem);font-weight:300;letter-spacing:.01em;margin:22px 0;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.names .amp{display:block;font-style:italic;font-size:.45em;margin:-.05em 0;color:var(--l)}
+.hero-date{font-size:1.5rem;font-style:italic;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.scroll{position:absolute;bottom:28px;left:50%;z-index:2;width:1px;height:60px;background:linear-gradient(#fff,transparent);animation:sc 2.2s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Bloques */
+.quote{font-style:italic;font-size:1.5rem;color:#333;margin-top:30px}
+.fam h3{margin:30px 0 6px;font:400 .78rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+.padrinos{display:grid;gap:26px;margin-top:40px;text-align:center}
+.padrinos div p{font-size:1.3rem}
+.padrinos .role{font:400 .75rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--g);margin-bottom:2px}
+.full{max-width:860px;margin-left:auto;margin-right:auto}
+
+.bigdate{font-size:clamp(3rem,13vw,6rem);font-weight:300;letter-spacing:.04em;margin:12px 0}
+.cal{max-width:340px;margin:36px auto 0;font-family:var(--sans);font-size:.85rem}
+.cal-h{letter-spacing:.3em;text-transform:uppercase;margin-bottom:14px;font-size:.75rem}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-g b{font-weight:500;color:var(--g);font-size:.65rem;padding-bottom:8px;border-bottom:1px solid #333;margin-bottom:6px}
+.cal-g span{padding:9px 0;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.cal-g .hl{background:var(--w);color:var(--k);font-weight:500;animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.count{display:flex;justify-content:center;gap:clamp(14px,5vw,38px);margin-top:44px}
+.count div{min-width:64px}
+.count b{display:block;font:300 clamp(2.4rem,9vw,3.6rem)/1 var(--serif)}
+.count span{font:400 .62rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--l)}
+
+.venue{margin-top:60px}
+.venue h3{font-size:2rem;margin:10px 0 4px}
+.time{font:300 1.6rem var(--serif);font-style:italic;margin-bottom:22px}
+.map{height:260px;border:0;width:100%;filter:grayscale(1) contrast(1.05);margin-bottom:20px}
+
+.tl{position:relative;max-width:460px;margin:50px auto 0;text-align:left;padding-left:44px}
+.tl::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:1px;background:var(--g);transform:scaleY(0);transform-origin:top;transition:transform 2.2s var(--ease)}
+.tl.in::before{transform:scaleY(1)}
+.tl .it{position:relative;margin-bottom:34px}
+.tl .ic{position:absolute;left:-44px;top:0;width:30px;height:30px;border-radius:50%;background:var(--k);border:1px solid var(--w);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--w)}
+.tl .t{font:500 .85rem var(--sans);letter-spacing:.2em}
+.tl .e{font-size:1.65rem;line-height:1.25}
+
+.dress{position:relative}
+.dress h2{margin:18px 0 8px}
+.chips{display:flex;justify-content:center;gap:14px;margin:30px 0}
+.chips i{width:34px;height:34px;border-radius:50%;border:1px solid #666;background:#000}
+
+.gal{columns:2;column-gap:10px;max-width:1000px;margin:50px auto 0;padding:0 10px}
+.gal .ph{break-inside:avoid;margin-bottom:10px;cursor:zoom-in}
+
+.sp{margin:34px auto;border-radius:12px;overflow:hidden;max-width:560px}
+.qr{width:150px;margin:26px auto;padding:8px;background:#fff;border:1px solid var(--k)}
+.box{border:1px solid var(--l);padding:44px 28px;margin-top:40px;text-align:left}
+.box h2{text-align:center}
+.fg{margin:22px 0}
+.fg label,.fg .lbl{display:block;font:400 .7rem var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--l);font:1.25rem var(--serif);background:transparent;outline:0;border-radius:0}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--k)}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--l)}
+.gr label{display:inline-flex;gap:6px;margin:0 0 0 12px;letter-spacing:.1em;cursor:pointer}
+.gr input{width:auto;accent-color:#000}
+.pass{text-align:center;padding-bottom:24px;margin-bottom:24px;border-bottom:1px dashed var(--g)}
+.pass h3{font-size:2rem;margin:6px 0}.pass b{font-size:1.6rem}
+.dl{font:400 .66rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-align:center;margin-top:22px;color:var(--g)}
+footer{padding:50px 20px;text-align:center;background:#000;color:#fff}
+footer p{font:400 .6rem var(--sans);letter-spacing:.5em;text-transform:uppercase}
+
+#audio{position:fixed;right:20px;bottom:20px;z-index:900;width:50px;height:50px;border-radius:50%;border:1px solid #000;background:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.25);mix-blend-mode:normal}
+#audio.spin i{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.3s}
+#lb.on{opacity:1;visibility:visible}
+#lb img{max-width:94%;max-height:90vh}
+#lb button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+main{visibility:hidden}main.on{visibility:visible}
+@media(max-width:560px){section{padding:80px 0}.gal{columns:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv,.ch{opacity:1;transform:none;filter:none}.ph::after{display:none}.ph img{transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<audio id="bg" loop src="assets/song.mp3"></audio>
+<div id="lb" onclick="this.classList.remove('on')"><button aria-label="Cerrar">&times;</button><img id="lbi" alt="" onclick="event.stopPropagation()"></div>
+
+<!-- Video de entrada -->
+<div id="intro">
+  <video id="vid" src="assets/entrada.mp4" autoplay muted playsinline preload="auto"></video>
+  <button id="enter" class="btn" onclick="openInv()">Abrir invitación</button>
+</div>
+
+<button id="audio" onclick="toggleAudio()" aria-label="Música"><i class="fa-solid fa-music" id="ai"></i></button>
+
+<main id="main">
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg" id="hbg"></div>
+  <div class="hero-in">
+    <p class="sans rv" style="--d:.2s" data-hero>Nos casamos</p>
+    <h1 class="names" id="names" aria-label="Yolanda y Jorge Arturo"></h1>
+    <p class="hero-date rv" style="--d:1.6s" data-hero>23 de enero de 2027</p>
+  </div>
+  <div class="scroll"></div>
+</header>
+
+<!-- BIENVENIDA + FAMILIA -->
+<section>
+  <div class="wrap">
+    <p class="quote rv">Con mucha ilusión queremos compartir contigo el día en que comenzamos un nuevo capítulo juntos. Será un honor contar con tu presencia.</p>
+    <div class="rule rv"></div>
+    <p class="sans rv">Con la bendición de nuestros padres</p>
+    <div class="fam">
+      <div class="rv"><h3>Padres de la novia</h3><p>Francisca Esqueda Serna<br>Rosalio Ramirez Serna</p></div>
+      <div class="rv"><h3>Padres del novio</h3><p>Julian Lopez Martinez<br>Maria del Rosario Alvarez Bajaras</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="ph full rv zoom" style="filter:none"><img src="assets/2.jpg" alt="Yolanda y Jorge Arturo"></div>
+
+<!-- PADRINOS -->
+<section>
+  <div class="wrap">
+    <h2 class="rv">Nuestros padrinos</h2>
+    <div class="rule rv"></div>
+    <div class="padrinos">
+      <div class="rv"><p class="role">Velación</p><p>Lourdes Ramirez Esqueda<br>Hugo Rolando Pereschica Junto</p></div>
+      <div class="rv"><p class="role">Lazo</p><p>Sergio Lopez Alvarez<br>Iliana Ruiz Pantoja</p></div>
+      <div class="rv"><p class="role">Anillos</p><p>Mario Alberto Lopez Alvarez<br>Matilde Alvarez Barajas</p></div>
+      <div class="rv"><p class="role">Arras</p><p>Víctor Camacho Delgadillo<br>Consuelo Ramirez Esqueda</p></div>
+      <div class="rv"><p class="role">Libro y rosario</p><p>Efrain Alvarez Coria<br>Verónica Ramirez Esqueda</p></div>
+      <div class="rv"><p class="role">Ramo</p><p>Emiliano Ramirez Esqueda<br>Valeria Ramirez</p></div>
+      <div class="rv"><p class="role">Ramo</p><p>Octavio Ortega<br>Emili Ortega</p></div>
+      <div class="rv"><p class="role">Cristo</p><p>Antonio Ramirez<br>Defensa</p></div>
+      <div class="rv"><p class="role">Damas de honor</p><p>Yenifer Martinez · Mia Camacho<br>Sofia Ortega · Alanis Ramirez</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FECHA, CALENDARIO, CUENTA ATRÁS -->
+<section class="dark">
+  <div class="wrap">
+    <p class="sans rv">Reserva la fecha</p>
+    <div class="bigdate rv" style="--d:.15s">23 · 01 · 2027</div>
+    <p class="sans rv" style="--d:.25s">Sábado</p>
+    <div class="cal rv" style="--d:.2s">
+      <div class="cal-h">Enero 2027</div>
+      <div class="cal-g" id="cal"><b>D</b><b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b></div>
+    </div>
+    <p class="quote rv" style="color:var(--l);margin-top:56px">Faltan</p>
+    <div class="count rv" id="count">
+      <div><b id="d">00</b><span>Días</span></div><div><b id="h">00</b><span>Horas</span></div><div><b id="m">00</b><span>Min</span></div><div><b id="s">00</b><span>Seg</span></div>
+    </div>
+    <button class="btn rv" style="margin-top:50px" onclick="ics()"><i class="fa-regular fa-calendar-plus"></i> Agregar al calendario</button>
+  </div>
+</section>
+
+<!-- UBICACIONES -->
+<section>
+  <div class="wrap">
+    <h2 class="rv">Dónde y cuándo</h2>
+    <div class="rule rv"></div>
+
+    <div class="venue rv">
+      <i class="fa-solid fa-church" style="font-size:1.6rem"></i>
+      <p class="sans" style="margin-top:12px">Ceremonia religiosa</p>
+      <h3>Templo de Nuestra Señora del Perpetuo Socorro</h3>
+      <p class="time">4:00 p.m.</p>
+      <iframe class="map" loading="lazy" allowfullscreen title="Mapa ceremonia" src="https://maps.google.com/maps?q=Templo+de+Nuestra+Se%C3%B1ora+del+Perpetuo+Socorro&output=embed"></iframe>
+      <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/VTHokaEXNzTzR1Ls6?g_st=ac"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+    </div>
+  </div>
+
+  <div class="ph full rv zoom" style="filter:none;margin-top:70px"><img src="assets/3.jpg" alt=""></div>
+
+  <div class="wrap">
+    <div class="venue rv">
+      <i class="fa-solid fa-champagne-glasses" style="font-size:1.6rem"></i>
+      <p class="sans" style="margin-top:12px">Recepción</p>
+      <h3>E-vent Salón de Fiestas</h3>
+      <p class="time">7:00 p.m.</p>
+      <iframe class="map" loading="lazy" allowfullscreen title="Mapa recepción" src="https://maps.google.com/maps?q=E-vent+salon+de+fiestas&output=embed"></iframe>
+      <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Awh6pGnfySQe9fsz8?g_st=ac"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARIO -->
+<section class="dark">
+  <div class="wrap">
+    <h2 class="rv">Itinerario</h2>
+    <div class="tl rv" id="tl">
+      <div class="it"><span class="ic"><i class="fa-solid fa-church"></i></span><div class="t">16:00</div><div class="e">Ceremonia religiosa</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-champagne-glasses"></i></span><div class="t">19:00</div><div class="e">Cóctel de bienvenida</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-utensils"></i></span><div class="t">21:00</div><div class="e">Cena</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-heart"></i></span><div class="t">22:00</div><div class="e">Vals</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-compact-disc"></i></span><div class="t">Después del vals</div><div class="e">Se abre la pista</div></div>
+      <div class="it"><span class="ic"><i class="fa-solid fa-moon"></i></span><div class="t">Al final de la noche</div><div class="e">Cena de desvelados</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ph full rv zoom" style="filter:none"><img src="assets/5.jpg" alt=""></div>
+
+<!-- VESTIMENTA -->
+<section class="dress">
+  <div class="wrap">
+    <p class="sans rv">Código de vestimenta</p>
+    <h2 class="rv" style="--d:.1s">Formal etiqueta</h2>
+    <div class="chips rv" style="--d:.2s"><i></i></div>
+    <p class="quote rv" style="margin-top:0">Te pedimos vestir únicamente de negro. El blanco queda reservado para la novia.</p>
+    <div class="rule rv"></div>
+    <p class="rv">Este día queremos celebrarlo con las personas que más queremos. Agradecemos que respetes el número de lugares reservados para tu invitación.</p>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="dark">
+  <div class="wrap">
+    <h2 class="rv">Nuestra historia</h2>
+    <p class="quote rv" style="color:var(--l)">Coleccionando momentos inolvidables.</p>
+  </div>
+  <div class="gal">
+    <div class="ph rv" style="filter:none"><img src="assets/6.jpg" alt=""></div>
+    <div class="ph rv" style="filter:none;--d:.1s"><img src="assets/7.jpg" alt=""></div>
+    <div class="ph rv" style="filter:none"><img src="assets/8.jpg" alt=""></div>
+    <div class="ph rv" style="filter:none;--d:.1s"><img src="assets/9.jpg" alt=""></div>
+    <div class="ph rv" style="filter:none;--d:.2s"><img src="assets/10.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- REGALOS -->
+<section>
+  <div class="wrap">
+    <h2 class="rv">Regalos</h2>
+    <div class="rule rv"></div>
+    <p class="rv">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle adicional con nosotros, puedes hacerlo en efectivo o por transferencia.</p>
+    <p class="rv" style="margin-top:28px"><span class="btn ghost" style="cursor:default"><i class="fa-regular fa-envelope"></i> Efectivo o transferencia</span></p>
+    <p class="rv" style="margin-top:20px;color:var(--g);font-size:1.15rem">Escríbenos por WhatsApp y te compartimos los datos.</p>
+  </div>
+</section>
+
+<!-- MÚSICA Y GALERÍA EN VIVO -->
+<section class="dark">
+  <div class="wrap">
+    <h2 class="rv">Nuestra playlist</h2>
+    <p class="rv" style="margin-top:16px">Agrega las canciones que quieres bailar con nosotros.</p>
+    <div class="sp rv">
+      <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/6yBVESua6Ch6hLGx6PA8ID?utm_source=generator&si=8afa54ff008f4f4c" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <a class="btn rv" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/6yBVESua6Ch6hLGx6PA8ID?si=b9a87bf5dca74659&pt=98e1135bc605dc5c0839b7a56964b563"><i class="fa-brands fa-spotify"></i> Agregar canciones</a>
+
+    <div class="rule rv" style="margin-top:80px"></div>
+    <h2 class="rv">Galería en vivo</h2>
+    <p class="rv" style="margin-top:16px">Queremos ver la boda a través de tus ojos. Escanea el código para compartir tus fotos y videos.</p>
+    <img class="qr rv zoom" alt="QR galería" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F17UCnWCF107iXv2g1y8q75ku6eGPWUi2U%3Fusp%3Dsharing">
+    <a class="btn rv" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/17UCnWCF107iXv2g1y8q75ku6eGPWUi2U?usp=sharing"><i class="fa-brands fa-google-drive"></i> Subir mis fotos</a>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section>
+  <div class="wrap">
+    <div class="ph full rv zoom" style="filter:none;margin-bottom:60px"><img src="assets/4.jpg" alt=""></div>
+    <div class="box rv">
+      <h2>Confirmar asistencia</h2>
+      <div class="rule"></div>
+      <div class="pass" id="pass" style="display:none">
+        <p class="sans" style="color:var(--g)">Pase personal</p>
+        <h3 id="gname"></h3>
+        <p>Lugares reservados: <b id="gpass"></b></p>
+        <p style="font-size:1.1rem;color:var(--g);font-style:italic;margin-top:10px">Los boletos son únicos e intransferibles.</p>
+      </div>
+      <form id="rsvp" onsubmit="return false">
+        <div id="generic">
+          <div class="fg"><label for="rn">Nombre completo</label><input id="rn" type="text" autocomplete="name" placeholder="Escribe tu nombre"></div>
+          <div class="fg"><label for="ra">Respuesta</label>
+            <select id="ra"><option value="">Selecciona una opción</option><option value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option><option value="Lamentablemente no podré asistir">Lamento no poder acompañarlos</option></select></div>
+        </div>
+        <div id="list"></div>
+        <button class="btn" style="width:100%;margin-top:26px" onclick="sendRSVP()"><i class="fa-brands fa-whatsapp" style="font-size:1.1rem"></i> Confirmar por WhatsApp</button>
+        <p class="dl">Confirma antes del 10 de diciembre</p>
+      </form>
+    </div>
+    <div class="box rv">
+      <h2 style="font-size:2.2rem">Buenos deseos</h2>
+      <p style="text-align:center;margin:10px 0 0">Déjanos un mensaje para recordar este día por siempre.</p>
+      <div class="fg"><textarea id="wt" rows="3" placeholder="Con cariño para Yolanda y Jorge Arturo…"></textarea></div>
+      <button class="btn ghost" style="width:100%" onclick="sendWishes()"><i class="fa-solid fa-paper-plane"></i> Enviar mensaje</button>
+    </div>
+  </div>
+</section>
+
+<footer><p>Invytia VIP Design</p></footer>
+</main>
+
+<script>
+const WA="523310817561", $=id=>document.getElementById(id);
+const EVENT=new Date("2027-01-23T16:00:00-06:00");
+
+/* Video de entrada */
+const vid=$('vid'), enter=$('enter');
+setTimeout(()=>enter.classList.add('show'),2500);
+vid.addEventListener('ended',()=>enter.classList.add('show'));
+vid.addEventListener('error',()=>enter.classList.add('show'));
+vid.play&&vid.play().catch(()=>enter.classList.add('show'));
+
+const audio=$('bg'),ai=$('ai'),ab=$('audio');
+function setIcon(){const p=!audio.paused;ai.className='fa-solid '+(p?'fa-pause':'fa-music');ab.classList.toggle('spin',p)}
+function toggleAudio(){audio.paused?audio.play().then(setIcon).catch(()=>{}):(audio.pause(),setIcon())}
+
+function openInv(){
+  $('intro').classList.add('out');
+  document.body.classList.remove('locked');
+  $('main').classList.add('on');
+  ab.style.display='flex';
+  audio.volume=.7;audio.play().then(setIcon).catch(()=>{});
+  setTimeout(()=>{$('intro').style.display='none';vid.pause()},1300);
+  startHero();
+}
+
+/* Nombres letra por letra */
+function startHero(){
+  const n=$('names');
+  const word=(t,s)=>[...t].map((c,i)=>`<span class="ch" style="--i:${i};--s:${s}s">${c}</span>`).join('');
+  n.innerHTML=`<span style="display:block">${word('Yolanda',.4)}</span><span class="amp"><span class="ch" style="--i:0;--s:1s">&amp;</span></span><span style="display:block">${word('Jorge Arturo',1.1).replace(/<span class="ch"([^>]*)> <\/span>/,'<span class="ch"$1>&nbsp;</span>')}</span>`;
+  document.querySelectorAll('[data-hero]').forEach(e=>setTimeout(()=>e.classList.add('in'),50));
+}
+
+/* Parallax suave del hero */
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2)$('hbg').style.translate=`0 ${y*.25}px`},{passive:true});
+
+/* Revelados al hacer scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv:not([data-hero]),.ph,.tl').forEach(e=>io.observe(e));
+document.querySelectorAll('.tl .it').forEach((e,i)=>{e.classList.add('rv','left');e.style.setProperty('--d',i*.18+'s');io.observe(e)});
+
+/* Lightbox */
+document.querySelectorAll('.gal .ph,.full').forEach(p=>p.addEventListener('click',()=>{$('lbi').src=p.querySelector('img').src;$('lb').classList.add('on')}));
+
+/* Calendario enero 2027 (1 de enero = viernes) */
+(()=>{let h='';for(let i=0;i<5;i++)h+='<span></span>';for(let d=1;d<=31;d++)h+=`<span class="${d===23?'hl':''}">${d}</span>`;$('cal').insertAdjacentHTML('beforeend',h)})();
+
+/* Cuenta atrás */
+const p2=n=>String(n).padStart(2,'0');
+const tick=setInterval(()=>{
+  const t=EVENT-new Date();
+  if(t<0){clearInterval(tick);$('count').innerHTML='<span style="font:300 2rem var(--serif)">¡Hoy es el gran día!</span>';return}
+  $('d').textContent=p2(Math.floor(t/864e5));$('h').textContent=p2(Math.floor(t%864e5/36e5));
+  $('m').textContent=p2(Math.floor(t%36e5/6e4));$('s').textContent=p2(Math.floor(t%6e4/1e3));
+},1000);
+
+/* Invitados por URL: ?invitado=Nombre&pases=2&nombres=Ana,Luis  */
+(()=>{
+  const q=new URLSearchParams(location.search);
+  const inv=q.get('invitado'),pases=q.get('pases')||q.get('p'),names=(q.get('nombres')||'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(pases){$('pass').style.display='block';$('gname').textContent=inv||'Pase especial';$('gpass').textContent=pases}
+  if(names.length){
+    $('list').innerHTML='<p class="lbl sans" style="margin:10px 0">Selecciona quiénes asisten</p>'+names.map((n,i)=>`<div class="gr"><span class="gn">${n.replace(/</g,'&lt;')}</span><span><label><input type="radio" name="a${i}" value="Sí"> Sí</label><label><input type="radio" name="a${i}" value="No"> No</label></span></div>`).join('');
+    $('generic').style.display='none';
+  }
+})();
+
+function sendRSVP(){
+  const rows=document.querySelectorAll('#list .gn');let msg;
+  if(rows.length){
+    const yes=[],no=[];let ok=true;
+    rows.forEach((r,i)=>{const o=document.querySelector(`input[name="a${i}"]:checked`);if(!o)ok=false;else(o.value==='Sí'?yes:no).push(r.textContent)});
+    if(!ok){alert('Selecciona si asiste o no cada persona de la lista.');return}
+    msg=`¡Hola! Somos *${$('gname').textContent}* y esta es nuestra confirmación para la boda de Yolanda y Jorge Arturo:\n\n`;
+    if(yes.length)msg+=`✅ *Asistirán con gusto:*\n- ${yes.join('\n- ')}\n\n`;
+    if(no.length)msg+=`❌ *No podrán asistir:*\n- ${no.join('\n- ')}\n`;
+  }else{
+    const n=$('rn').value.trim(),a=$('ra').value;
+    if(!n||!a){alert('Escribe tu nombre y selecciona tu respuesta.');return}
+    msg=`Hola, soy *${n}*.\n\nConfirmo mi respuesta a la boda de Yolanda y Jorge Arturo: *${a}*`;
+  }
+  open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function sendWishes(){
+  const w=$('wt').value.trim();if(!w){alert('Escribe un mensaje primero.');return}
+  open(`https://wa.me/${WA}?text=${encodeURIComponent(`¡Hola Yolanda y Jorge Arturo! Les dejo este mensaje:\n\n"${w}"`)}`,'_blank');
+}
+
+/* Archivo de calendario (16:00 CDMX = 22:00 UTC) */
+function ics(){
+  const c=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Yolanda y Jorge Arturo//ES\nBEGIN:VEVENT\nUID:boda-2027@invytia\nDTSTAMP:20261125T000000Z\nDTSTART:20270123T220000Z\nDTEND:20270124T090000Z\nSUMMARY:Boda de Yolanda y Jorge Arturo\nLOCATION:Templo de Nuestra Señora del Perpetuo Socorro\nDESCRIPTION:Ceremonia 4:00 p.m. Recepción 7:00 p.m. en E-vent Salón de Fiestas. Etiqueta formal: solo negro.\nEND:VEVENT\nEND:VCALENDAR`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar;charset=utf-8'}));
+  a.download='Boda_Yolanda_y_Jorge_Arturo.ics';document.body.appendChild(a);a.click();a.remove();
+}
+</script>
+</body>
+</html>
