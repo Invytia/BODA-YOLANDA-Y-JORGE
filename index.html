@@ -120,6 +120,9 @@ section{padding:110px 0}
 .acct .lbl2{font:400 .66rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--g);margin-top:16px}
 .acct .num{font:400 1.45rem var(--sans);letter-spacing:.08em;word-break:break-all;margin:2px 0 10px}
 .cp{padding:10px 20px;font-size:.62rem}
+.acct .bank{font-size:.8rem;color:var(--k);font-weight:500}
+.cross{font-family:var(--serif);font-size:.95em;margin-left:4px;color:var(--g)}
+.vest{max-width:520px;margin:44px auto 0}
 
 .sp{margin:34px auto;border-radius:12px;overflow:hidden;max-width:560px}
 .qr{width:150px;margin:26px auto;padding:8px;background:#fff;border:1px solid var(--k)}
@@ -185,7 +188,7 @@ section,.hero,footer{overflow-x:clip}
     <p class="sans rv">Con la bendición de nuestros padres</p>
     <div class="fam">
       <div class="rv"><h3>Padres de la novia</h3><p>Francisca Esqueda Serna<br>Rosalio Ramirez Serna</p></div>
-      <div class="rv"><h3>Padres del novio</h3><p>Julian Lopez Martinez<br>Maria del Rosario Alvarez Bajaras</p></div>
+      <div class="rv"><h3>Padres del novio</h3><p>Julian Lopez Martinez <span class="cross" aria-label="finado">✝</span><br>Maria del Rosario Alvarez Bajaras <span class="cross" aria-label="finada">✝</span></p></div>
     </div>
   </div>
 </section>
@@ -205,6 +208,7 @@ section,.hero,footer{overflow-x:clip}
       <div class="rv"><p class="role">Libro y rosario</p><p>Efrain Alvarez Coria<br>Verónica Ramirez Esqueda</p></div>
       <div class="rv"><p class="role">Ramo</p><p>Emiliano Ramirez Esqueda<br>Valeria Ramirez</p></div>
       <div class="rv"><p class="role">Ramo</p><p>Octavio Ortega<br>Emili Ortega</p></div>
+      <div class="rv"><p class="role">Cojines y copas</p><p>Ana Arlet Hernández Preciado<br>César Uziel López Hernández</p></div>
       <div class="rv"><p class="role">Cristo</p><p>Antonio Ramirez<br>Defensa Gutiérrez</p></div>
       <div class="rv"><p class="role">Damas de honor</p><p>Yenifer Martinez · Mia Camacho<br>Paula Lizeth López Ruiz<br>Liliana Ramírez · Joseline Ramírez</p></div>
     </div>
@@ -287,6 +291,7 @@ section,.hero,footer{overflow-x:clip}
     <p class="rv" style="margin-top:18px;font-size:1.2rem;color:#333">El blanco queda reservado únicamente para la novia.</p>
     <div class="rule rv"></div>
     <p class="rv">Este día queremos celebrarlo con las personas que más queremos. Agradecemos que respetes el número de lugares reservados para tu invitación.</p>
+    <div class="ph rv vest" style="filter:none"><img src="assets/vestimenta.png" alt="Ejemplo de vestimenta formal etiqueta, todo de negro"></div>
   </div>
 </section>
 
@@ -308,11 +313,15 @@ section,.hero,footer{overflow-x:clip}
 <!-- REGALOS -->
 <section>
   <div class="wrap">
-    <h2 class="rv">Regalos</h2>
+    <i class="fa-regular fa-envelope rv" style="font-size:1.8rem"></i>
+    <p class="sans rv" style="margin-top:14px">Mesa de regalos</p>
+    <h2 class="rv" style="margin-top:10px">Lluvia de sobres</h2>
     <div class="rule rv"></div>
-    <p class="rv">Tu presencia es nuestro mejor regalo. No habrá mesa de regalos; si deseas tener un detalle con nosotros, únicamente recibiremos aportación en efectivo o por transferencia.</p>
+    <p class="rv">Lo más valioso para nosotros es que nos acompañes en este día tan especial.</p>
+    <p class="rv" style="margin-top:18px">Si además deseas obsequiarnos un detalle, tendremos una lluvia de sobres: el día de la boda habrá un buzón donde podrás depositar tu sobre, o si lo prefieres, puedes hacernos llegar tu regalo por transferencia a nuestra cuenta Banorte.</p>
+    <p class="quote rv" style="margin-top:22px">Gracias por ayudarnos a construir nuestro hogar y los sueños que comenzamos juntos.</p>
     <div class="acct rv">
-      <p class="bank">Banorte</p>
+      <p class="bank">Transferencia · Banco Banorte</p>
       <p class="holder">Yolanda Ramírez</p>
       <p class="lbl2">CLABE interbancaria</p>
       <p class="num" id="clabe">072320011098652426</p>
