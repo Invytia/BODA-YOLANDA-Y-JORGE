@@ -370,6 +370,9 @@ section,.hero,footer{overflow-x:clip}
           <div class="fg"><label for="ra">Respuesta</label>
             <select id="ra"><option value="">Selecciona una opción</option><option value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option><option value="Lamentablemente no podré asistir">Lamento no poder acompañarlos</option></select></div>
         </div>
+        <div id="pcount" style="display:none">
+          <div class="fg"><label for="pc">¿Cuántas personas asistirán?</label><select id="pc"></select></div>
+        </div>
         <div id="list"></div>
         <button class="btn" style="width:100%;margin-top:26px" onclick="sendRSVP()"><i class="fa-brands fa-whatsapp" style="font-size:1.1rem"></i> Confirmar por WhatsApp</button>
         <p class="dl">Confirma antes del 20 de diciembre</p>
@@ -390,6 +393,69 @@ section,.hero,footer{overflow-x:clip}
 <script>
 const WA="523310817561", $=id=>document.getElementById(id);
 const EVENT=new Date("2027-01-23T16:00:00-06:00");
+
+/* ============================================================
+   LISTA DE INVITADOS · SISTEMA DE PASES NOMINALES INVYTIA
+   Formato:  id: ["Nombre / Familia", pases]
+   Link:     https://invytia.github.io/BODA-YOLANDA-Y-JORGE/?id=N
+   ============================================================ */
+const GUESTS={
+  1:["Familia Ramirez Ruiz", 3],
+  2:["Familia Ramirez Perezchica", 7],
+  3:["Familia Camacho Ramirez", 8],
+  4:["Familia Ramirez Ramirez", 5],
+  5:["Familia Benitez Ramirez", 6],
+  6:["Familia Alvarez Ramirez", 4],
+  7:["Familia Martinez Ramirez", 4],
+  8:["Familia Perezchica Ramirez", 4],
+  9:["Familia Ramirez Esqueda y acompanante", 2],
+  10:["Familia Esqueda Gutierrez", 8],
+  11:["Familia Martinez Esqueda", 7],
+  12:["Familia Esqueda Ortega", 4],
+  13:["Familia Ortega Esqueda", 3],
+  14:["Familia Gutierrez Hernandez", 4],
+  15:["Familia Esqueda Mota", 2],
+  16:["Familia Esqueda Cholico", 5],
+  17:["Familia Sevilla Esqueda", 4],
+  18:["Familia Margarita", 2],
+  19:["Familia Silvia", 2],
+  20:["Familia Briseno Perez", 1],
+  21:["Familia Campos Rugo", 2],
+  22:["Familia Lopez Hernandez", 5],
+  23:["Familia Lopez Ruvalcaba", 7],
+  24:["Familia Lopez Ruiz", 9],
+  25:["Familia Robles Lopez", 5],
+  26:["Familia Lopez Alvarez", 1],
+  27:["Familia Alvarez Gonzalez", 6],
+  28:["Familia Alvarez Murillo", 4],
+  29:["Familia Rodriguez Alvarez", 4],
+  30:["Familia Alvarez Barajas Sheyla", 2],
+  31:["Familia Alvarez Barajas Matilde", 6],
+  32:["Familia Alvarez Barajas Angelica", 4],
+  33:["Familia Ibarra Lopez", 5],
+  34:["Familia Galvez Rojas", 5],
+  35:["Familia Rojas Acuña", 2],
+  36:["Familia Rojas Ramirez Vero", 2],
+  37:["Familia Rojas Ramirez Oswaldo", 3],
+  38:["Familia Rojas Estela", 2],
+  39:["Familia Rojas Ramirez Yanin", 2],
+  40:["Familia Torres Fidel", 2],
+  41:["Familia Martinez Aceves", 2],
+  42:["Familia Tenorio Rodriguez", 2],
+  43:["Familia Hernandez Murillo", 2],
+  44:["Familia Gaitan Micaela", 3],
+  45:["Familia Gaitan Jazmin", 2],
+  46:["Familia Gaitan Sandra", 4],
+  47:["Familia Pepe y Rosio", 2],
+  48:["Familia Alvarez Maria", 3],
+  49:["Familia Mercado Alfonso", 2],
+  50:["Familia Ricardo y Gaby", 3],
+  51:["Familia Rizo Beto y Erika", 2],
+  52:["Familia Arreola Castro", 4],
+  53:["Familia Medina Estrada", 2],
+  54:["Familia Hernandez Mari", 2],
+  55:["Familia Perez", 2]
+};
 
 /* Video de entrada */
 const vid=$('vid'), enter=$('enter');
@@ -441,9 +507,39 @@ const tick=setInterval(()=>{
   $('m').textContent=p2(Math.floor(t%36e5/6e4));$('s').textContent=p2(Math.floor(t%6e4/1e3));
 },1000);
 
-/* Invitados por URL: ?invitado=Nombre&pases=2&nombres=Ana,Luis  */
+/* ============================================================
+   PASES NOMINALES
+   Principal:  ?id=N  -> busca en GUESTS y arma el pase
+   Respaldo:   ?invitado=Nombre&pases=2&nombres=Ana,Luis (formato anterior)
+   Sin parámetro o id inexistente -> formulario genérico
+   ============================================================ */
+let GUEST=null;
 (()=>{
   const q=new URLSearchParams(location.search);
+  const rawId=(q.get('id')||'').trim();
+  const g=/^\d+$/.test(rawId)?GUESTS[String(parseInt(rawId,10))]:null;
+
+  if(g){
+    GUEST={id:String(parseInt(rawId,10)),name:g[0],pases:g[1]};
+    $('pass').style.display='block';
+    $('gname').textContent=GUEST.name;
+    $('gpass').textContent=GUEST.pases;
+    $('generic').style.display='none';
+    $('pcount').style.display='block';
+    const sel=$('pc'),n=GUEST.pases;
+    let o='<option value="">Selecciona una opción</option>';
+    if(n===1){
+      o+='<option value="1">¡Sí, asistiré con gusto!</option>';
+    }else{
+      o+=`<option value="${n}">Asistiremos todos (${n} personas)</option>`;
+      for(let i=n-1;i>=1;i--)o+=`<option value="${i}">Asistiremos ${i} ${i===1?'persona':'personas'}</option>`;
+    }
+    o+='<option value="0">Lamentablemente no podré asistir</option>';
+    sel.innerHTML=o;
+    return;
+  }
+
+  /* Respaldo: formato anterior por URL */
   const inv=q.get('invitado'),pases=q.get('pases')||q.get('p'),names=(q.get('nombres')||'').split(',').map(s=>s.trim()).filter(Boolean);
   if(pases){$('pass').style.display='block';$('gname').textContent=inv||'Pase especial';$('gpass').textContent=pases}
   if(names.length){
@@ -454,7 +550,14 @@ const tick=setInterval(()=>{
 
 function sendRSVP(){
   const rows=document.querySelectorAll('#list .gn');let msg;
-  if(rows.length){
+  if(GUEST){
+    const v=$('pc').value;
+    if(v===''){alert('Selecciona cuántas personas asistirán.');return}
+    const c=parseInt(v,10);
+    msg=`¡Hola! Somos *${GUEST.name}* (pase No. ${GUEST.id}) y esta es nuestra confirmación para la boda de Yolanda y Jorge Arturo:\n\n`;
+    if(c>0)msg+=`✅ *Asistirán con gusto:* ${c} de ${GUEST.pases} ${GUEST.pases===1?'lugar reservado':'lugares reservados'}`;
+    else msg+=`❌ *Lamentablemente no podremos asistir.*`;
+  }else if(rows.length){
     const yes=[],no=[];let ok=true;
     rows.forEach((r,i)=>{const o=document.querySelector(`input[name="a${i}"]:checked`);if(!o)ok=false;else(o.value==='Sí'?yes:no).push(r.textContent)});
     if(!ok){alert('Selecciona si asiste o no cada persona de la lista.');return}
@@ -470,7 +573,8 @@ function sendRSVP(){
 }
 function sendWishes(){
   const w=$('wt').value.trim();if(!w){alert('Escribe un mensaje primero.');return}
-  open(`https://wa.me/${WA}?text=${encodeURIComponent(`¡Hola Yolanda y Jorge Arturo! Les dejo este mensaje:\n\n"${w}"`)}`,'_blank');
+  const from=GUEST?`Les escribe *${GUEST.name}* (pase No. ${GUEST.id}).\n\n`:'';
+  open(`https://wa.me/${WA}?text=${encodeURIComponent(`¡Hola Yolanda y Jorge Arturo! ${from}Les dejo este mensaje:\n\n"${w}"`)}`,'_blank');
 }
 
 /* Copiar datos bancarios */
